@@ -16,25 +16,41 @@ four languages, zero compromises.
 
 ---
 
-## What is this?
+## What ships in the box
 
-A faithful multi-language port of the C# **Portfolio.Resilience** library.
-Every port implements the identical contract — verified by shared,
-deterministic **conformance vectors** — so behavior is the same no matter
-which language you ship.
+Every concern below is implemented, tested, and conformance-verified in
+**all four languages**. Optional add-ons are marked explicitly.
+Per-language API names are in each port's README feature table
+(e.g. `standard_options()` / `standardOptions()` / `StandardPolicy`).
 
-| Capability | What it gives you |
-|------------|-------------------|
-| 🔁 **Retry** | Exponential backoff + jitter, transient/permanent classification |
-| ⚡ **Circuit breaker** | Closed / Open / Half-Open with injectable clock |
-| ⏱️ **Timeout** | Per-call ceilings with linked cancellation |
-| 🚦 **Rate limiter** | Token bucket · sliding window · fixed window · concurrency limit |
-| 🚧 **Bulkhead** | Bounded concurrency + bounded wait queue |
-| 🎯 **Hedging** | Parallel attempts, first success wins, losers cancelled |
-| 🧾 **Idempotency** | Stable keys propagated across retries & hedges |
-| 🔗 **Correlation** | Ambient IDs propagated via `X-Correlation-Id` |
-| 💰 **Time budgets** | Absolute deadlines shared across the whole call |
-| 🧼 **PCI-safe scrubbing** | PAN / CVV / SSN masked before anything is logged |
+| Concern | What it does | Feature | Docs |
+|---------|--------------|---------|------|
+| 🚦 **Rate limiter** | Caps calls per period. Four strategies: TokenBucket, SlidingWindow, FixedWindow, ConcurrencyLimit. Bounded queue with timeout. | [F11](FEATURES.md#f11-rate-limiter-outermost) | [SPEC](SPEC.md) |
+| 🚧 **Bulkhead** | Caps concurrent calls; queues excess up to a limit; times out waiters. | [F12](FEATURES.md#f12-bulkhead-2nd-layer) | [SPEC](SPEC.md) |
+| 🎯 **Hedging** | Parallel attempts with stagger delay; first success wins; losers cancelled. Idempotency-safe. | [F13](FEATURES.md#f13-hedging) | [SPEC](SPEC.md) |
+| 🔁 **Retry** | Exponential backoff + jitter; classifier-gated (permanent errors fail fast). | [F8](FEATURES.md#f8-retry-layer) | [retry-backoff.json](conformance/vectors/retry-backoff.json) |
+| ⚡ **Circuit breaker** | Closed / Open / HalfOpen state machine, injectable clock, automatic recovery. | [F9](FEATURES.md#f9-circuit-breaker) | [circuit-breaker.json](conformance/vectors/circuit-breaker.json) |
+| ⏱️ **Timeout** | Per-attempt ceiling; distinguishes caller cancellation from policy timeout. | [F10](FEATURES.md#f10-timeout-layer) | [SPEC](SPEC.md) |
+| 🧯 **Fallback** | Degraded response when the pipeline fails — per-call argument, not per-policy. | [F15](FEATURES.md#f15-executor) | [SPEC](SPEC.md) |
+| 🧩 **Policy composition** | Ordered immutable pipeline + fluent builder; `WithPaymentSafeDefaults` factory. | [F14](FEATURES.md#f14-pipeline-composition) | [payment-safe-order.json](conformance/vectors/payment-safe-order.json) |
+| 💳 **Payment-safe preset** | Fail-fast layer order for non-idempotent writes: RateLimiter → Bulkhead → Circuit → Hedging → Retry → Timeout. Circuit sits outside retry/hedging. | [F14](FEATURES.md#f14-pipeline-composition) | [payment-safe-order.json](conformance/vectors/payment-safe-order.json) |
+| 🎛️ **Executor** | Coordinates pipeline + events + metrics + correlation + idempotency + time budget in one call. | [F15](FEATURES.md#f15-executor) | [SPEC](SPEC.md) |
+| 🧾 **Structured logging** | 14 event types at every pipeline decision. Sinks: Null, Console (JSON lines), File (daily rotation), Composite. | [F3](FEATURES.md#f3-events-14-types-exact-snake_case-names--field-names) · [F16](FEATURES.md#f16-sinks--scrubbing) | [event-schema.json](conformance/vectors/event-schema.json) |
+| 📊 **Metrics** | p50/p95/p99 latency, error rate, averages, in-flight counts per policy. Rolling window, no OTel required. | [F4](FEATURES.md#f4-metrics) | [percentile.json](conformance/vectors/percentile.json) |
+| 🔗 **Correlation IDs** | Ambient ID on every event/exception/metric; propagates via `X-Correlation-Id`. | [F5](FEATURES.md#f5-correlation) | [idempotency.json](conformance/vectors/idempotency.json) |
+| 🧾 **Idempotency** | Stable keys propagated across retries & hedges via `Idempotency-Key`. | [F6](FEATURES.md#f6-idempotency) | [idempotency.json](conformance/vectors/idempotency.json) |
+| 💰 **Time budgets** | Absolute deadlines shared across the whole call; retries/hedges skip when budget is exhausted. | [F7](FEATURES.md#f7-time-budget) | [SPEC](SPEC.md) |
+| 🧠 **Error classification** | Any exception → 6 categories (Transient, Permanent, CircuitOpen, Timeout, FallbackUsed, Unknown). Configurable HTTP codes, SQLSTATEs, type names. | [F2](FEATURES.md#f2-error-taxonomy) | [error-classification.json](conformance/vectors/error-classification.json) |
+| 🌐 **HTTP integration** | Every request through the pipeline; propagates correlation + idempotency headers. httpx/TS fetch/`http.RoundTripper`/HttpClient decorator. | [F17](FEATURES.md#f17-http-integration-per-language) | [SPEC](SPEC.md) |
+| 🛡️ **Standard preset** | One-call safe default: retry + circuit + timeout; rate limiter, bulkhead, hedging off. | [F17](FEATURES.md#f17-http-integration-per-language) | [SPEC](SPEC.md) |
+| 🧹 **PCI-safe scrubbing** | PAN / CVV / SSN masked to `[REDACTED]` before anything is logged. Opt-in per policy or global. | [F16](FEATURES.md#f16-sinks--scrubbing) | [pci-scrubber.json](conformance/vectors/pci-scrubber.json) |
+| 🔌 **Middleware base** | Catches `ResilienceException` at the service boundary; you own the error envelope. ASGI/WSGI · Express/Fastify/Hono · net/http · servlet filter. | [F18](FEATURES.md#f18-middleware-base-per-language) | [SPEC](SPEC.md) |
+| ⚙️ **Config binding** | Policies from dict/JSON/env vars per language idiom (snake_case, case-insensitive). | [F19](FEATURES.md#f19-config-binding) | [SPEC](SPEC.md) |
+| 📡 **OpenTelemetry export** *(opt-in)* | Events → OTel log records; calls → histogram + counters. Separate optional module; core stays zero-dep. | [F20](FEATURES.md#f20-opentelemetry-export-optional-per-language) | [SPEC](SPEC.md) |
+| ✅ **Startup validation** | Misconfigured policies warn once on first resolve — never crash the caller. | [F1](FEATURES.md#f1-policy-model--registry) | [SPEC](SPEC.md) |
+
+> **C#-only:** Roslyn analyzers (PR0001/PR0002) are compile-time tooling and
+> intentionally not ported — see `FEATURES.md` F21.
 
 ## Ports
 

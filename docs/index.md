@@ -6,6 +6,8 @@ multi-language port of the C# `Portfolio.Resilience` library.
 Retry · Circuit breaker · Timeout · Rate limiter · Bulkhead · Hedging ·
 Idempotency · Correlation · Time budgets · PCI-safe event scrubbing
 
+➡️ **[Full "what ships in the box" inventory (22 concerns)](https://github.com/sancy1/portfolio-resilience-ports#what-ships-in-the-box)**
+
 ---
 
 ## Ports
