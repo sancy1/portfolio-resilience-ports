@@ -52,6 +52,10 @@ def readmes(lang_dir: str) -> list[Path]:
 PY_STUBS = """
 async def call_downstream_api():
     return "stub"
+
+# Placeholder layer objects for pipeline-composition doc snippets.
+rate_limiter = bulkhead = hedging = retry = circuit = timeout = object()
+is_production = True
 """
 
 
