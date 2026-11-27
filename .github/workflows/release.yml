@@ -72,6 +72,10 @@ jobs:
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
           git_user_signingkey: false
           git_commit_gpgsign: false
+      - name: Configure gpg-agent for non-interactive signing
+        run: |
+          echo "pinentry-mode loopback" >> ~/.gnupg/gpg-agent.conf
+          gpgconf --kill gpg-agent
       - name: Configure Central Portal credentials
         run: |
           mkdir -p ~/.m2
