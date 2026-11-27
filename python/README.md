@@ -3,6 +3,9 @@
 Python port of the Portfolio.Resilience library (SPEC.md F1–F20). Zero runtime
 dependencies; OpenTelemetry export is optional via the `otel` extra.
 
+📦 **PyPI:** https://pypi.org/project/portfolio-resilience/
+📖 **API docs:** https://sancy1.github.io/portfolio-resilience-ports/api/python/index.html
+
 ## Install
 
 ```sh
