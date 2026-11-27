@@ -14,6 +14,13 @@
   "files": [
     "dist"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sancy1/portfolio-resilience-ports",
+    "directory": "typescript"
+  },
+  "homepage": "https://sancy1.github.io/portfolio-resilience-ports/api/typescript/index.html",
+  "bugs": "https://github.com/sancy1/portfolio-resilience-ports/issues",
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
