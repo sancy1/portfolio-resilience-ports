@@ -6,7 +6,7 @@ dependencies; OpenTelemetry export is optional via structural interfaces.
 ## Install
 
 ```sh
-go get github.com/sancy1/portfolio-resilience
+go get github.com/sancy1/portfolio-resilience-ports/go
 ```
 
 ## Quick start
@@ -18,7 +18,7 @@ import (
 	"context"
 	"fmt"
 
-	resilience "github.com/sancy1/portfolio-resilience"
+	resilience "github.com/sancy1/portfolio-resilience-ports/go"
 )
 
 func main() {
