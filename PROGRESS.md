@@ -55,3 +55,16 @@
 - CDCT extended: root README snippets now checked too; Java checker
   implemented (javac against main sources); TS checker emits one module
   per snippet to avoid declaration collisions. All PASS.
+
+## 2026-11-27 (cont.) - Go module published
+- Module path corrected to `github.com/sancy1/portfolio-resilience-ports/go`
+  (the bare `/portfolio-resilience` path is owned by the C# repo).
+- Subdirectory module ⇒ tag convention `go/v0.1.0` (not `v0.1.0`).
+- Verified: `go get github.com/sancy1/portfolio-resilience-ports/go@v0.1.0`
+  resolves from a clean consumer module; `go list -m` shows v0.1.0.
+- pkg.go.dev indexing pending (automatic, may take hours).
+- Fixed CI flake: `concurrent map writes` in Go payment-safe-order
+  conformance test (mutex-guarded `seen` map; hedge/timeout goroutines).
+- Root README rewritten to mirror the C# NuGet page depth (why-it-exists,
+  Polly comparison, features-in-depth, roadmap); CDCT stubs added for
+  composition snippets. All 4 CDCT PASS.
