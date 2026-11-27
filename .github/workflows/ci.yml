@@ -1,0 +1,106 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e "python[dev]"
+      - name: Unit + conformance tests
+        run: python -m pytest python/tests -q
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+      - name: Install
+        working-directory: typescript
+        run: npm ci
+      - name: Typecheck
+        working-directory: typescript
+        run: npx tsc --noEmit
+      - name: Tests
+        working-directory: typescript
+        run: npx vitest run --pool=threads
+
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Vet
+        working-directory: go
+        run: go vet ./...
+      - name: Tests + conformance
+        working-directory: go
+        run: go test ./...
+
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile main sources
+        working-directory: java
+        run: |
+          mkdir -p target/classes target/test-classes
+          find src/main/java -name '*.java' > /tmp/main-sources.txt
+          javac -d target/classes @/tmp/main-sources.txt
+      - name: Compile test runners
+        working-directory: java
+        run: |
+          javac -cp target/classes -d target/test-classes \
+            src/test/java/io/github/sancy1/portfolioresilience/TestRunner.java \
+            src/test/java/io/github/sancy1/portfolioresilience/ConformanceRunner.java
+      - name: TestRunner
+        working-directory: java
+        run: java -cp "target/classes:target/test-classes" io.github.sancy1.portfolioresilience.TestRunner
+      - name: ConformanceRunner
+        working-directory: java
+        run: java -cp "target/classes:target/test-classes" io.github.sancy1.portfolioresilience.ConformanceRunner
+
+  cdct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install TypeScript deps
+        working-directory: typescript
+        run: npm ci
+      - name: Doc-snippet CDCT
+        env:
+          PYTHONPATH: python/src
+        run: python scripts/cdct.py

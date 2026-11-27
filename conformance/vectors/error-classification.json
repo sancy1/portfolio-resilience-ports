@@ -1,0 +1,27 @@
+{
+  "suite": "error-classification",
+  "description": "ErrorClassifier category mapping. Each case: exception descriptor -> expected category.",
+  "cases": [
+    { "id": "resilience-passthrough-transient", "exception": { "type": "ResilienceException", "category": "Transient" }, "expected": "Transient" },
+    { "id": "resilience-passthrough-permanent", "exception": { "type": "ResilienceException", "category": "Permanent" }, "expected": "Permanent" },
+    { "id": "resilience-passthrough-circuitopen", "exception": { "type": "ResilienceException", "category": "CircuitOpen" }, "expected": "CircuitOpen" },
+    { "id": "http-408", "exception": { "type": "HttpError", "status_code": 408 }, "expected": "Transient" },
+    { "id": "http-429", "exception": { "type": "HttpError", "status_code": 429 }, "expected": "Transient" },
+    { "id": "http-500", "exception": { "type": "HttpError", "status_code": 500 }, "expected": "Transient" },
+    { "id": "http-503", "exception": { "type": "HttpError", "status_code": 503 }, "expected": "Transient" },
+    { "id": "http-599-unlisted-5xx", "exception": { "type": "HttpError", "status_code": 599 }, "expected": "Transient" },
+    { "id": "http-400", "exception": { "type": "HttpError", "status_code": 400 }, "expected": "Permanent" },
+    { "id": "http-404", "exception": { "type": "HttpError", "status_code": 404 }, "expected": "Permanent" },
+    { "id": "http-422", "exception": { "type": "HttpError", "status_code": 422 }, "expected": "Permanent" },
+    { "id": "http-418-unlisted-4xx", "exception": { "type": "HttpError", "status_code": 418 }, "expected": "Permanent" },
+    { "id": "http-302-non-error", "exception": { "type": "HttpError", "status_code": 302 }, "expected": "Permanent" },
+    { "id": "sqlstate-40001", "exception": { "type": "DbError", "sqlstate": "40001" }, "expected": "Transient" },
+    { "id": "sqlstate-40P01", "exception": { "type": "DbError", "sqlstate": "40P01" }, "expected": "Transient" },
+    { "id": "sqlstate-23505-unique", "exception": { "type": "DbError", "sqlstate": "23505" }, "expected": "Permanent" },
+    { "id": "type-transient-http", "exception": { "type": "System.Net.Http.HttpRequestException" }, "expected": "Transient" },
+    { "id": "type-transient-timeout", "exception": { "type": "System.TimeoutException" }, "expected": "Transient" },
+    { "id": "type-permanent-argument", "exception": { "type": "System.ArgumentException" }, "expected": "Permanent" },
+    { "id": "type-permanent-invalidop", "exception": { "type": "System.InvalidOperationException" }, "expected": "Permanent" },
+    { "id": "unknown-fallback", "exception": { "type": "SomeRandomException" }, "expected": "Permanent" }
+  ]
+}

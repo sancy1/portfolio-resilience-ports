@@ -1,0 +1,42 @@
+{
+  "suite": "idempotency",
+  "description": "Idempotency key propagation (SPEC.md section 18). The key is resolved in order: explicit param > ambient context > auto-derived from correlation > auto-derived from GUID. The same key is visible to every retry and hedged attempt. There is no replay/conflict store in the resilience layer — deduplication is the downstream service's responsibility.",
+  "cases": [
+    {
+      "id": "explicit-key-visible-in-operation",
+      "steps": [
+        { "key": "order-12345", "payload": "charge-100", "expect": "execute", "expect_key": "order-12345" }
+      ]
+    },
+    {
+      "id": "null-key-auto-generates",
+      "steps": [
+        { "key": null, "payload": "charge-100", "expect": "execute", "expect_key_prefix": "idem-" }
+      ]
+    },
+    {
+      "id": "key-stable-across-retries",
+      "steps": [
+        { "key": "stable-key", "payload": "charge-100", "expect": "execute", "retry_count": 3, "expect_key": "stable-key" }
+      ]
+    },
+    {
+      "id": "ambient-key-used-when-no-explicit",
+      "steps": [
+        { "key": null, "payload": "charge-100", "expect": "execute", "ambient_key": "ambient-1", "expect_key": "ambient-1" }
+      ]
+    },
+    {
+      "id": "explicit-key-overrides-ambient",
+      "steps": [
+        { "key": "explicit-1", "payload": "charge-100", "expect": "execute", "ambient_key": "ambient-1", "expect_key": "explicit-1" }
+      ]
+    },
+    {
+      "id": "key-derived-from-correlation",
+      "steps": [
+        { "key": null, "payload": "charge-100", "expect": "execute", "correlation_id": "corr-abc", "expect_key": "idem-corr-abc" }
+      ]
+    }
+  ]
+}

@@ -73,7 +73,14 @@ Smoke test every artifact from registry. Docs site per language.
 
 | Language | Scaffold | Core engine | Conformance | Tests | Published |
 |---|---|---|---|---|---|
-| Python | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| TypeScript | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Go | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Java | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Python | ✅ | ✅ F1–F20 | ✅ vectors | ✅ 230 | ⬜ |
+| TypeScript | ✅ | ✅ F1–F20 | ✅ vectors | ✅ 125 | ⬜ |
+| Go | ✅ | ✅ F1–F20 | ✅ vectors | ✅ all pass | ⬜ |
+| Java | ✅ | ✅ F1–F20 | ✅ 75 vectors | ✅ 36+75 | ⬜ |
+
+CDCT doc-snippet checks: `scripts/cdct.py` (Phase D) — all PASS.
+
+Docs site: `docs/` (GitHub Pages, cayman theme) + auto-generated API
+references for all 4 languages under `docs/api/` (pdoc / typedoc /
+javadoc / `scripts/gendocs_go.py`). Marked `linguist-generated` in
+`.gitattributes` — excluded from the language bar.

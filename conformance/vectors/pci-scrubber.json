@@ -1,0 +1,61 @@
+{
+  "suite": "pci-scrubber",
+  "description": "DefaultPciScrubber regex-based masking (SPEC.md section 19). Scrubs error_message, error_type, and top-level string values in metadata. Masks PAN (13-19 digits), CVV/CVC (cvv/cvc followed by 3-4 digits), and SSN (ddd-dd-dddd). Replacement token is [REDACTED]. Does not recurse into nested dicts or lists. Does not mutate the original event.",
+  "cases": [
+    {
+      "id": "pan-in-message",
+      "error_message": "card 4111111111111111 declined",
+      "expected_error_message": "card [REDACTED] declined"
+    },
+    {
+      "id": "cvv-in-message",
+      "error_message": "cvv 123 wrong",
+      "expected_error_message": "[REDACTED] wrong"
+    },
+    {
+      "id": "ssn-in-message",
+      "error_message": "ssn 123-45-6789 on file",
+      "expected_error_message": "ssn [REDACTED] on file"
+    },
+    {
+      "id": "pan-in-metadata-string",
+      "metadata": { "note": "card 4111111111111111 declined" },
+      "expected_metadata": { "note": "card [REDACTED] declined" }
+    },
+    {
+      "id": "metadata-non-string-untouched",
+      "metadata": { "count": 42, "flag": true },
+      "expected_metadata": { "count": 42, "flag": true }
+    },
+    {
+      "id": "metadata-nested-dict-untouched",
+      "metadata": { "outer": { "pan": "5555555555554444" } },
+      "expected_metadata": { "outer": { "pan": "5555555555554444" } }
+    },
+    {
+      "id": "metadata-list-untouched",
+      "metadata": { "items": ["4111111111111111", "ok"] },
+      "expected_metadata": { "items": ["4111111111111111", "ok"] }
+    },
+    {
+      "id": "short-number-not-masked",
+      "error_message": "order 12345 shipped",
+      "expected_error_message": "order 12345 shipped"
+    },
+    {
+      "id": "expiry-not-masked",
+      "error_message": "expiry 12/26 amount 100",
+      "expected_error_message": "expiry 12/26 amount 100"
+    },
+    {
+      "id": "error-type-scrubbed",
+      "error_type": "Error: cvv 123 invalid",
+      "expected_error_type": "Error: [REDACTED] invalid"
+    },
+    {
+      "id": "multiple-patterns-in-one-message",
+      "error_message": "card 4111111111111111 cvv 123 ssn 123-45-6789",
+      "expected_error_message": "card [REDACTED] [REDACTED] ssn [REDACTED]"
+    }
+  ]
+}

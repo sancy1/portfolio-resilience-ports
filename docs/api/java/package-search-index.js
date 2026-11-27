@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"io.github.sancy1.portfolioresilience"},{"l":"io.github.sancy1.portfolioresilience.http"}];updateSearchResults();

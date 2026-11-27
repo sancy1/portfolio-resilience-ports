@@ -1,0 +1,4 @@
+title: Portfolio.Resilience
+description: Resilience pipeline ports — retry, circuit breaker, timeout, rate limiter, bulkhead, hedging, idempotency, correlation, time budgets, PCI-safe scrubbing.
+theme: jekyll-theme-cayman
+show_downloads: false

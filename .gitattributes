@@ -1,0 +1,15 @@
+# Linguist overrides — keep GitHub language bar accurate.
+# Generated/vendored files are excluded from language statistics.
+
+# Lockfiles and build metadata
+typescript/package-lock.json linguist-generated
+
+# Future auto-generated API docs (pdoc / typedoc / godoc / javadoc HTML)
+docs/api/** linguist-generated linguist-documentation
+**/site/** linguist-generated linguist-documentation
+
+# Java build output (also gitignored, belt-and-braces)
+*.class linguist-generated
+
+# Conformance vectors are hand-authored contract data, not generated.
+# Keep them visible as JSON.

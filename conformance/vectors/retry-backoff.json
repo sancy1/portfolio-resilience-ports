@@ -1,0 +1,15 @@
+{
+  "suite": "retry-backoff",
+  "description": "Retry delay formula bounds. delay(n) = min(base*2^(n-1), max) + jitter(0, ratio*base). With jitter_ratio=0 the delay is deterministic.",
+  "cases": [
+    { "id": "attempt1-no-jitter", "attempt": 1, "base_delay_ms": 500, "max_delay_ms": 30000, "jitter_ratio": 0.0, "expected_min_ms": 500, "expected_max_ms": 500 },
+    { "id": "attempt2-no-jitter", "attempt": 2, "base_delay_ms": 500, "max_delay_ms": 30000, "jitter_ratio": 0.0, "expected_min_ms": 1000, "expected_max_ms": 1000 },
+    { "id": "attempt3-no-jitter", "attempt": 3, "base_delay_ms": 500, "max_delay_ms": 30000, "jitter_ratio": 0.0, "expected_min_ms": 2000, "expected_max_ms": 2000 },
+    { "id": "attempt4-capped", "attempt": 4, "base_delay_ms": 500, "max_delay_ms": 3000, "jitter_ratio": 0.0, "expected_min_ms": 3000, "expected_max_ms": 3000 },
+    { "id": "attempt5-capped", "attempt": 5, "base_delay_ms": 500, "max_delay_ms": 3000, "jitter_ratio": 0.0, "expected_min_ms": 3000, "expected_max_ms": 3000 },
+    { "id": "attempt2-jitter-bounds", "attempt": 2, "base_delay_ms": 500, "max_delay_ms": 30000, "jitter_ratio": 0.3, "expected_min_ms": 1000, "expected_max_ms": 1150 },
+    { "id": "attempt1-jitter-bounds", "attempt": 1, "base_delay_ms": 500, "max_delay_ms": 30000, "jitter_ratio": 0.3, "expected_min_ms": 500, "expected_max_ms": 650 },
+    { "id": "jitter-clamped-high", "attempt": 1, "base_delay_ms": 500, "max_delay_ms": 30000, "jitter_ratio": 5.0, "expected_min_ms": 500, "expected_max_ms": 1000 },
+    { "id": "jitter-clamped-negative", "attempt": 1, "base_delay_ms": 500, "max_delay_ms": 30000, "jitter_ratio": -1.0, "expected_min_ms": 500, "expected_max_ms": 500 }
+  ]
+}

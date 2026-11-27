@@ -1,0 +1,64 @@
+{
+  "suite": "circuit-breaker",
+  "description": "Circuit state machine transitions with injectable clock. steps: each step is an operation outcome at a given clock offset; expected state after the step.",
+  "cases": [
+    {
+      "id": "closed-to-open-at-threshold",
+      "options": { "failure_threshold": 3, "open_duration_seconds": 30, "only_count_transient": true },
+      "steps": [
+        { "at_seconds": 0, "outcome": "transient_failure", "expected_state": "Closed", "expected_failures": 1 },
+        { "at_seconds": 1, "outcome": "transient_failure", "expected_state": "Closed", "expected_failures": 2 },
+        { "at_seconds": 2, "outcome": "transient_failure", "expected_state": "Open", "expected_failures": 3 },
+        { "at_seconds": 3, "outcome": "call", "expected_state": "Open", "expected_rejected": true }
+      ]
+    },
+    {
+      "id": "open-to-halfopen-after-duration",
+      "options": { "failure_threshold": 2, "open_duration_seconds": 30, "only_count_transient": true },
+      "steps": [
+        { "at_seconds": 0, "outcome": "transient_failure", "expected_state": "Closed" },
+        { "at_seconds": 1, "outcome": "transient_failure", "expected_state": "Open" },
+        { "at_seconds": 20, "outcome": "call", "expected_state": "Open", "expected_rejected": true },
+        { "at_seconds": 31, "outcome": "success", "expected_state": "Closed", "expected_failures": 0 },
+        { "at_seconds": 32, "outcome": "call", "expected_state": "Closed", "expected_rejected": false }
+      ]
+    },
+    {
+      "id": "halfopen-probe-failure-reopens",
+      "options": { "failure_threshold": 1, "open_duration_seconds": 10, "only_count_transient": true },
+      "steps": [
+        { "at_seconds": 0, "outcome": "transient_failure", "expected_state": "Open" },
+        { "at_seconds": 11, "outcome": "transient_failure", "expected_state": "Open" },
+        { "at_seconds": 22, "outcome": "success", "expected_state": "Closed" }
+      ]
+    },
+    {
+      "id": "permanent-does-not-count-when-only-transient",
+      "options": { "failure_threshold": 2, "open_duration_seconds": 30, "only_count_transient": true },
+      "steps": [
+        { "at_seconds": 0, "outcome": "permanent_failure", "expected_state": "Closed", "expected_failures": 0 },
+        { "at_seconds": 1, "outcome": "permanent_failure", "expected_state": "Closed", "expected_failures": 0 },
+        { "at_seconds": 2, "outcome": "transient_failure", "expected_state": "Closed", "expected_failures": 1 },
+        { "at_seconds": 3, "outcome": "transient_failure", "expected_state": "Open", "expected_failures": 2 }
+      ]
+    },
+    {
+      "id": "permanent-counts-when-only-transient-false",
+      "options": { "failure_threshold": 2, "open_duration_seconds": 30, "only_count_transient": false },
+      "steps": [
+        { "at_seconds": 0, "outcome": "permanent_failure", "expected_state": "Closed", "expected_failures": 1 },
+        { "at_seconds": 1, "outcome": "permanent_failure", "expected_state": "Open", "expected_failures": 2 }
+      ]
+    },
+    {
+      "id": "success-resets-failures",
+      "options": { "failure_threshold": 3, "open_duration_seconds": 30, "only_count_transient": true },
+      "steps": [
+        { "at_seconds": 0, "outcome": "transient_failure", "expected_state": "Closed", "expected_failures": 1 },
+        { "at_seconds": 1, "outcome": "transient_failure", "expected_state": "Closed", "expected_failures": 2 },
+        { "at_seconds": 2, "outcome": "success", "expected_state": "Closed", "expected_failures": 0 },
+        { "at_seconds": 3, "outcome": "transient_failure", "expected_state": "Closed", "expected_failures": 1 }
+      ]
+    }
+  ]
+}

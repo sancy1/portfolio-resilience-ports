@@ -1,0 +1,38 @@
+{
+  "suite": "payment-safe-order",
+  "description": "PaymentSafeOrder pipeline ordering: idempotency key resolution -> correlation propagation -> time budget -> composite policy -> fallback. Verifies that correlation ID and idempotency key are visible inside the operation, and that time budget exhaustion produces a TIMEOUT category error.",
+  "cases": [
+    {
+      "id": "happy-path-single-execution",
+      "steps": [
+        { "key": "pay-1", "payload": "charge-100", "expect": "execute", "expect_key": "pay-1", "expect_result": "ok" }
+      ]
+    },
+    {
+      "id": "correlation-propagates-to-operation",
+      "steps": [
+        { "key": "pay-1", "payload": "charge-100", "expect": "execute", "correlation_id": "corr-xyz", "expect_key": "pay-1" }
+      ],
+      "expect_correlation_in_operation": "corr-xyz"
+    },
+    {
+      "id": "idempotency-key-and-correlation-independent",
+      "steps": [
+        { "key": "pay-1", "payload": "charge-100", "expect": "execute", "correlation_id": "corr-abc", "expect_key": "pay-1" }
+      ],
+      "expect_correlation_in_operation": "corr-abc"
+    },
+    {
+      "id": "time-budget-exhausted-fails-fast",
+      "steps": [
+        { "key": "pay-1", "payload": "charge-100", "expect": "execute", "time_budget_ms": 1, "operation_delay_ms": 50, "expect_category": "timeout" }
+      ]
+    },
+    {
+      "id": "time-budget-sufficient-succeeds",
+      "steps": [
+        { "key": "pay-1", "payload": "charge-100", "expect": "execute", "time_budget_ms": 5000, "operation_delay_ms": 10, "expect_result": "ok" }
+      ]
+    }
+  ]
+}

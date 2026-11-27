@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# TypeScript / Node
+typescript/node_modules/
+typescript/dist/
+typescript/.pytest_cache/
+
+# Go
+/go/bin/
+/go/vendor/
+
+# Java
+java/target/
+*.class
+
+# Test output / artifacts
+conformance-out.txt
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

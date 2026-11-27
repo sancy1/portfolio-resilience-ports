@@ -1,0 +1,15 @@
+{
+  "suite": "percentile",
+  "description": "R-7 linear interpolation percentile on sorted samples. p in [0,100].",
+  "cases": [
+    { "id": "p50-even", "samples": [10, 20, 30, 40], "percentile": 50, "expected": 25.0 },
+    { "id": "p50-odd", "samples": [10, 20, 30], "percentile": 50, "expected": 20.0 },
+    { "id": "p95-single", "samples": [42], "percentile": 95, "expected": 42.0 },
+    { "id": "p0-min", "samples": [5, 15, 25], "percentile": 0, "expected": 5.0 },
+    { "id": "p100-max", "samples": [5, 15, 25], "percentile": 100, "expected": 25.0 },
+    { "id": "p99-interpolated", "samples": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "percentile": 99, "expected": 9.91 },
+    { "id": "p90-ten", "samples": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "percentile": 90, "expected": 9.1 },
+    { "id": "unsorted-input", "samples": [40, 10, 30, 20], "percentile": 50, "expected": 25.0 },
+    { "id": "p25", "samples": [10, 20, 30, 40], "percentile": 25, "expected": 17.5 }
+  ]
+}
