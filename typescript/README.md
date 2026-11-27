@@ -3,6 +3,9 @@
 TypeScript port of the Portfolio.Resilience library (SPEC.md F1–F20). Zero
 runtime dependencies; works in Node.js 18+ and modern browsers/edge runtimes.
 
+📦 **npm:** https://www.npmjs.com/package/@portfolio-resilience/core
+📖 **API docs:** https://sancy1.github.io/portfolio-resilience-ports/api/typescript/index.html
+
 ## Install
 
 ```sh
