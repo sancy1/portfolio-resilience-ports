@@ -195,8 +195,8 @@ def check_go() -> list[str]:
             tdp = Path(td)
             (tdp / "go.mod").write_text(
                 "module cdctcheck\n\ngo 1.21\n\n"
-                "require github.com/sancy1/portfolio-resilience v0.0.0\n\n"
-                "replace github.com/sancy1/portfolio-resilience => "
+                "require github.com/sancy1/portfolio-resilience-ports/go v0.0.0\n\n"
+                "replace github.com/sancy1/portfolio-resilience-ports/go => "
                 + str(ROOT / "go").replace("\\", "/")
                 + "\n",
                 encoding="utf-8",
