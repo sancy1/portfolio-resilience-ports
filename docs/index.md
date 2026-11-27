@@ -16,7 +16,7 @@ Idempotency · Correlation · Time budgets · PCI-safe event scrubbing
 |----------|---------|-------|---------------|
 | 🐍 Python | `portfolio-resilience` (PyPI) | [README](https://github.com/sancy1/portfolio-resilience-ports/blob/main/python/README.md) | [API docs](api/python/index.html) |
 | 📘 TypeScript | `@portfolio-resilience/core` (npm) | [README](https://github.com/sancy1/portfolio-resilience-ports/blob/main/typescript/README.md) | [API docs](api/typescript/index.html) |
-| 🐹 Go | `github.com/sancy1/portfolio-resilience-ports/go` | [README](https://github.com/sancy1/portfolio-resilience-ports/blob/main/go/README.md) | [API docs](api/go/index.md) |
+| 🐹 Go | `github.com/sancy1/portfolio-resilience-ports/go` | [README](https://github.com/sancy1/portfolio-resilience-ports/blob/main/go/README.md) | [API docs (pkg.go.dev)](https://pkg.go.dev/github.com/sancy1/portfolio-resilience-ports/go) · [Pages](api/go/index.html) |
 | ☕ Java | `io.github.sancy1:portfolio-resilience` (Maven) | [README](https://github.com/sancy1/portfolio-resilience-ports/blob/main/java/README.md) | [API docs](api/java/index.html) |
 
 ## Contract & conformance

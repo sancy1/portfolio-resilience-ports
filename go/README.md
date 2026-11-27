@@ -3,6 +3,8 @@
 Go port of the Portfolio.Resilience library (F1–F20). Zero external
 dependencies; OpenTelemetry export is optional via structural interfaces.
 
+📖 **API docs:** https://pkg.go.dev/github.com/sancy1/portfolio-resilience-ports/go
+
 ## Install
 
 ```sh
