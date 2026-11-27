@@ -55,11 +55,42 @@ jobs:
   maven:
     if: startsWith(github.ref, 'refs/tags/java/v')
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: java
     steps:
       - uses: actions/checkout@v4
-      - name: Maven Central publish — pending Sonatype setup
-        # TODO: once the Sonatype Central Portal account is linked to
-        # sancy1/portfolio-resilience-ports, add: setup-java (temurin 17),
-        # jar packaging step, and central-publishing-maven-plugin with
-        # secrets MAVEN_USERNAME / MAVEN_PASSWORD (Central Portal token).
-        run: echo "Java publish is pending Sonatype Central Portal setup."
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Import GPG key
+        uses: crazy-max/ghaction-import-gpg@v6
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+          git_user_signingkey: false
+          git_commit_gpgsign: false
+      - name: Configure Central Portal credentials
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'EOF'
+          <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+            <servers>
+              <server>
+                <id>central</id>
+                <username>${env.CENTRAL_USERNAME}</username>
+                <password>${env.CENTRAL_PASSWORD}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+      - name: Build, sign checksums, deploy to Central Portal
+        run: mvn -B deploy
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}

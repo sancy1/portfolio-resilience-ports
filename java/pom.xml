@@ -9,8 +9,31 @@
     <version>0.1.0</version>
     <packaging>jar</packaging>
 
-    <name>Portfolio Resilience</name>
-    <description>Resilience pipeline: retry, circuit breaker, timeout, rate limiter, bulkhead, hedging, idempotency, correlation, time budgets, PCI-safe event scrubbing.</description>
+    <name>Portfolio.Resilience</name>
+    <description>Resilience pipeline for Java: retry, circuit breaker, timeout, rate limiter, bulkhead, hedging, idempotency, correlation, time budgets, PCI-safe event scrubbing. Port of Portfolio.Resilience (SPEC F1-F20).</description>
+    <url>https://github.com/sancy1/portfolio-resilience-ports</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>Alexander Sanchez Cyril</name>
+            <url>https://github.com/sancy1</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/sancy1/portfolio-resilience-ports.git</connection>
+        <developerConnection>scm:git:https://github.com/sancy1/portfolio-resilience-ports.git</developerConnection>
+        <url>https://github.com/sancy1/portfolio-resilience-ports</url>
+        <tag>java/v0.1.0</tag>
+    </scm>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
@@ -29,21 +52,88 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>..</directory>
+                <includes>
+                    <include>LICENSE</include>
+                </includes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>21</source>
-                    <target>21</target>
                     <release>21</release>
                 </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
+                <version>3.5.2</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.2.7</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <gpgArguments>
+                        <arg>--pinentry-mode</arg>
+                        <arg>loopback</arg>
+                    </gpgArguments>
+                </configuration>
+            </plugin>
+            <!-- Maven Central Portal publishing (central.sonatype.com).
+                 Namespace io.github.sancy1 is verified via the linked GitHub
+                 account. Central Portal requires .asc PGP signatures for
+                 every file; maven-gpg-plugin signs during the verify phase.
+                 Credentials come from GitHub secrets via settings.xml in CI. -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.9.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>true</autoPublish>
+                </configuration>
             </plugin>
         </plugins>
     </build>
