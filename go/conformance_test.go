@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -606,6 +607,7 @@ func TestConformancePaymentSafeOrder(t *testing.T) {
 			caseDelay, _ := numField(tc, "operation_delay_ms")
 
 			seen := map[string]string{}
+			var seenMu sync.Mutex // op may run on parallel hedge/timeout goroutines
 			steps, _ := tc["steps"].([]any)
 			for _, s := range steps {
 				step, _ := s.(map[string]any)
@@ -614,8 +616,10 @@ func TestConformancePaymentSafeOrder(t *testing.T) {
 					delay = caseDelay
 				}
 				op := func(ctx context.Context) (any, error) {
+					seenMu.Lock()
 					seen["key"] = IdempotencyKey(ctx)
 					seen["correlation"] = CorrelationID(ctx)
+					seenMu.Unlock()
 					if delay > 0 {
 						time.Sleep(time.Duration(delay) * time.Millisecond)
 					}
@@ -660,15 +664,21 @@ func TestConformancePaymentSafeOrder(t *testing.T) {
 					}
 				}
 				if want, ok := step["expect_key"].(string); ok {
-					if seen["key"] != want {
-						t.Fatalf("%s: expected key %q, got %q", tc["id"], want, seen["key"])
+					seenMu.Lock()
+					gotKey := seen["key"]
+					seenMu.Unlock()
+					if gotKey != want {
+						t.Fatalf("%s: expected key %q, got %q", tc["id"], want, gotKey)
 					}
 				}
 			}
 
 			if want, ok := tc["expect_correlation_in_operation"].(string); ok {
-				if seen["correlation"] != want {
-					t.Fatalf("%s: expected correlation %q, got %q", tc["id"], want, seen["correlation"])
+				seenMu.Lock()
+				gotCorr := seen["correlation"]
+				seenMu.Unlock()
+				if gotCorr != want {
+					t.Fatalf("%s: expected correlation %q, got %q", tc["id"], want, gotCorr)
 				}
 			}
 		})
