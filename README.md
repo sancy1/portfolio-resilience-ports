@@ -92,7 +92,7 @@ And four cross-cutting concerns ride along on every call:
 |----------|---------|---------|-------|---------------|
 | 🐍 **Python** | `portfolio-resilience` | `pip install portfolio-resilience` | [README](python/README.md) | [📄 API](https://sancy1.github.io/portfolio-resilience-ports/api/python/index.html) |
 | 📘 **TypeScript** | `@portfolio-resilience/core` | `npm install @portfolio-resilience/core` | [README](typescript/README.md) | [📄 API](https://sancy1.github.io/portfolio-resilience-ports/api/typescript/index.html) |
-| 🐹 **Go** | `github.com/sancy1/portfolio-resilience-ports/go` | `go get github.com/sancy1/portfolio-resilience-ports/go` | [README](go/README.md) | [📄 API](https://sancy1.github.io/portfolio-resilience-ports/api/go/index.md) |
+| 🐹 **Go** | `github.com/sancy1/portfolio-resilience-ports/go` | `go get github.com/sancy1/portfolio-resilience-ports/go` | [README](go/README.md) | [📄 API (pkg.go.dev)](https://pkg.go.dev/github.com/sancy1/portfolio-resilience-ports/go) · [Pages](https://sancy1.github.io/portfolio-resilience-ports/api/go/index.html) |
 | ☕ **Java** | `io.github.sancy1:portfolio-resilience` | Maven Central *(soon)* | [README](java/README.md) | [📄 API](https://sancy1.github.io/portfolio-resilience-ports/api/java/index.html) |
 
 Every port implements the **identical contract** — verified by shared,
