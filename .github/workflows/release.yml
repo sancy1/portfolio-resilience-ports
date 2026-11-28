@@ -79,6 +79,16 @@ jobs:
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
           git_user_signingkey: false
           git_commit_gpgsign: false
+      - name: Test GPG signing with passphrase
+        run: |
+          echo "passphrase length: ${#GPG_PASSPHRASE}"
+          echo test > /tmp/gpgtest.txt
+          KEYID=$(gpg --list-secret-keys --keyid-format LONG | grep '^sec' | head -1 | awk '{print $2}' | cut -d/ -f2)
+          echo "signing key: $KEYID"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --local-user "$KEYID" --detach-sign /tmp/gpgtest.txt
+          ls -la /tmp/gpgtest.txt.sig
+        env:
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
       - name: Configure Central Portal credentials
         run: |
           mkdir -p ~/.m2
